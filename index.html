@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+    body {
+        font-family: Times New Roman, sans-serif;
+        background-color: pink;
+    }
+    .profile {
+        width: 80%;
+        height: 350px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: rgb(250, 245, 248);
+        border: 20px solid #0000;
+        border-radius: 20px;
+        box-shadow: 20px rgba;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 17px;
+        text-align: center;
+        color: rgb(94, 6, 6);
+    }
+    .profile h2 {
+        margin-top: 0;
+    }
+    .profile {
+        text-align: justify;
+        border: 2px solid;
+    }
+    .page { display: none; }
+    .active { display: block; }
+    button { padding: 10px 20px; margin: 5px; }
+</style>
+</head>
+<body>
+    <!-- PAGE 1 -->
+    <div class="profile page active">
+        <h1>Hello, Welcome to my Website!</h1><hr>
+        <h3>About Me</h3>
+        <p>I am Jeanny S. Dungog, 18 years old, and I previously lived in Canjulao, Lapu-Lapu City. I'm currently studying at Lapu-Lapu City College, where I'm pursuing a course in Computer Technology.</p>
+        <p>As a young and ambitious student, I'm eager to explore the vast possibilities in the field of computer technology. I'm passionate about learning new programming languages, developing innovative solutions, and collaborating with like-minded individuals to create something meaningful.</p>
+        <p>Every picture tells a story, and every story has a beginning. As I take you through the moments of my life from the innocence of childhood to the experiences that shaped who I am today these images are more than memories; they are pieces of my journey, glimpses of the people that have defined me.</p>
+    </div>
+    <!-- PAGE 2 -->
+    <div class="profile page">
+        <div style="text-align:center;">
+        <h1>My Childhood Pictures</h1>
+        </div>
+        <style>
+            img {
+                width: 150px;
+                height: 210px;
+                margin-right: 49px;
+            }
+        </style>
+        <img src="image.jpg" width="15px"/><img src="image2.jpg" width="15px"><img src="image3.jpg" width="15px"/><img src="image4.jpg" width="15px"/><img src="image10.jpg" width="15px"/>
+        <P> These childhood pictures are like little treasures from my past. Each one captures a moment of innocence, fun, and joy. Looking at these pictures, I’m reminded of how joyful and carefree my childhood days.</P>
+      </div>
+    <!-- PAGE 3 -->
+    <div class="profile page">
+    <div style="text-align:center;">
+        <h1>My Friends</h1>
+        </div>
+        <img src="image5.jpg" width="20px"/><img src="image6.jpg" width="20px"><img src="image7.jpg" width="20px"/><img src="image8.jpg" width="20px"/><img src="image11.jpg" width="20px"/>
+       <p>These pictures of me with my friends bring back such happy memories. I can still remember the laughter we shared and all the little adventures that made those days so much fun. Looking at them makes me smile, thinking about the bonds we built and the carefree moments we enjoyed together.</p>
+      </div>
+    <!-- PAGE 4 -->
+    <div class="profile page">
+        <div style="text-align:center;">
+        <h1>My Family</h1>
+        <img src="image9.jpg" alt="My Picture" style="width:450px; height:180px;">
+   </div>
+       <p>This picture was taken during my Grade 11 recognition, and it still brings a big smile to my face. I remember feeling proud and excited, knowing that all my hard work had paid off. Seeing my family and friends there, cheering me on, made the day even more special. Looking at this photo now, I’m reminded of those little moments of joy and encouragement that made me feel truly accomplished. It’s more than just a picture it’s a memory I’ll always treasure.</p>
+   </div>
+  <!-- PAGE 5 -->
+  <div class="profile page">
+    <div style="text-align:center;"></div>
+  <h4> As a college student now, I feel really grateful for how far I’ve come. It hasn’t always been easy, but every challenge has taught me something valuable. I’m thankful for the chance to learn new things, meet amazing people, and slowly figure out who I want to be. Most of all, I’m grateful to God for always guiding me through the good days and the hard ones. His strength and blessings keep me going, and I trust that He’ll continue to lead me in the right direction as I move forward.</h4><br>
+       <div style="text-align:center;">
+       <h2>“Trust in the Lord with all your heart and lean not on your own understanding.”</h2>
+       <h3>-Proverbs 3:5</h3><br>     
+   </div>
+       <H4>Thank You for Visiting My Website!<br> © 2025 Jeanny. All rights reserved.</H4>
+   </div>
+   <!-- BUTTONS -->
+    <div style="text-align:center;">
+        <button id="backBtn">Back</button>
+        <button id="nextBtn">Next</button>
+    </div>
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        let currentPage = 0;
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+            });
+            backBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage < pages.length - 1) {
+                currentPage++;
+                updatePages();
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePages();
+            }
+        });
+        updatePages();
+        
+    </script>
+
+</body>
+</html>
